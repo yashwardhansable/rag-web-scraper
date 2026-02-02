@@ -1,0 +1,181 @@
+/* ── App layout ── */
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  margin: 0 0 0.25rem;
+}
+
+.app-subtitle {
+  margin: 0;
+  color: #888;
+  font-size: 0.95rem;
+}
+
+/* ── Main ── */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  flex: 1;
+}
+
+/* ── Scrape panel ── */
+.scrape-panel h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+}
+
+.scrape-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.scrape-form input {
+  flex: 1;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: inherit;
+  color: inherit;
+  font-size: 0.95rem;
+}
+
+.scrape-form button {
+  white-space: nowrap;
+}
+
+.status-ok {
+  color: #4caf50;
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+.status-err {
+  color: #ef5350;
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+/* ── Chat panel ── */
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.chat-panel h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+}
+
+.chat-messages {
+  flex: 1;
+  min-height: 200px;
+  max-height: 450px;
+  overflow-y: auto;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.chat-empty {
+  color: #888;
+  margin: auto;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.chat-msg {
+  line-height: 1.55;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.chat-msg-user {
+  padding: 0.6rem 0.8rem;
+  background: #2a2d3a;
+  border-radius: 8px;
+}
+
+.chat-msg-assistant {
+  padding: 0.6rem 0.8rem;
+  background: #1e1e1e;
+  border-radius: 8px;
+}
+
+.chat-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chat-form input {
+  flex: 1;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: inherit;
+  color: inherit;
+  font-size: 0.95rem;
+}
+
+.chat-form button {
+  white-space: nowrap;
+}
+
+/* ── Shared input focus ── */
+.scrape-form input:focus,
+.chat-form input:focus {
+  outline: none;
+  border-color: #646cff;
+}
+
+/* ── Disabled button ── */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Light mode overrides ── */
+@media (prefers-color-scheme: light) {
+  .scrape-form input,
+  .chat-form input {
+    border-color: #ccc;
+  }
+
+  .scrape-form input:focus,
+  .chat-form input:focus {
+    border-color: #646cff;
+  }
+
+  .chat-messages {
+    border-color: #ddd;
+  }
+
+  .chat-msg-user {
+    background: #e8eaf6;
+  }
+
+  .chat-msg-assistant {
+    background: #f5f5f5;
+  }
+}
